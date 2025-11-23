@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的作品 - 灵绣智创</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+        }
+        
+        body {
+            background: #f2e9e1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        /* 手机容器 */
+        .phone-container {
+            width: 375px;
+            height: 812px;
+            background: #000;
+            border-radius: 48px;
+            padding: 22px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* 手机屏幕 */
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: #f8f5f0;
+            border-radius: 32px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* 状态栏 */
+        .status-bar {
+            height: 44px;
+            background: #841315;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            font-size: 14px;
+        }
+        
+        /* 顶部导航 */
+        .top-nav {
+            background: #841315;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .nav-back {
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.2);
+            transition: background-color 0.2s;
+        }
+        
+        .nav-back:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .nav-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .nav-actions {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .nav-action-btn {
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.2);
+            transition: background-color 0.2s;
+        }
+        
+        .nav-action-btn:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        /* 主内容区域 */
+        .main-content {
+            flex: 1;
+            overflow-y: auto;
+            background: #f8f5f0;
+            padding: 20px;
+        }
+        
+        /* 作品头部区域 */
+        .works-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .works-title {
+            font-size: 24px;
+            color: #333;
+            font-weight: 700;
+        }
+        
+        .upload-btn {
+            background: #841315;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 8px 15px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: background-color 0.3s;
+        }
+        
+        .upload-btn:hover {
+            background: #a81e28;
+        }
+        
+        /* 作品过滤和排序 */
+        .filter-section {
+            background: white;
+            border-radius: 15px;
+            padding: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .filter-label {
+            font-size: 14px;
+            color: #666;
+            margin-right: 10px;
+        }
+        
+        .filter-select {
+            flex: 1;
+            padding: 8px 10px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+        
+        .sort-btn {
+            background: #f0ece5;
+            color: #841315;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s;
+        }
+        
+        .sort-btn:hover {
+            background: #e0d4c5;
+        }
+        
+        /* 作品网格 */
+        .works-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        
+        .work-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+        
+      .work-card:hover {
+    transform: translateY(-3px);
+}
+        
+        .work-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+        
+        .work-info {
+            padding: 15px;
+        }
+        
+        .work-name {
+            font-size: 16px;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 5px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .work-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: #999;
+        }
+        
+        .work-date {
+        }
+        
+        .work-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .work-action-icon {
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        
+        .work-action-icon:hover {
+            color: #841315;
+        }
+        
+        /* 空作品状态 */
+        .empty-works {
+            text-align: center;
+            padding: 50px 0;
+            color: #999;
+        }
+        
+        .empty-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+            color: #d4c5b7;
+        }
+        
+        .empty-text {
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        
+        /* 底部导航 */
+        .bottom-nav {
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 15px 0;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: #999;
+            font-size: 12px;
+            transition: color 0.3s;
+        }
+        
+        .nav-item.active {
+            color: #841315;
+        }
+        
+        .nav-icon {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+        
+        /* 手机顶部凹口 */
+        .phone-notch {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 160px;
+            height: 30px;
+            background: #000;
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+            z-index: 10;
+        }
+        
+        /* 手机按钮 */
+        .phone-button {
+            position: absolute;
+            width: 3px;
+            height: 50px;
+            background: #333;
+            right: -3px;
+            top: 120px;
+            border-top-right-radius: 3px;
+            border-bottom-right-radius: 3px;
+        }
+        
+        /* 滚动条样式 */
+        .main-content::-webkit-scrollbar {
+            width: 4px;
+        }
+        
+        .main-content::-webkit-scrollbar-thumb {
+            background: rgba(132, 19, 21, 0.3);
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 手机容器 -->
+    <div class="phone-container">
+        <div class="phone-notch"></div>
+        <div class="phone-button"></div>
+        
+        <!-- 手机屏幕 -->
+        <div class="phone-screen">
+            <!-- 状态栏 -->
+            <div class="status-bar">
+                <span>9:45</span>
+                <div>
+                    <i class="fas fa-signal"></i>
+                    <i class="fas fa-wifi" style="margin-left: 5px;"></i>
+                    <i class="fas fa-battery-three-quarters" style="margin-left: 5px;"></i>
+                </div>
+            </div>
+            
+            <!-- 顶部导航 -->
+            <div class="top-nav">
+                <div class="nav-left">
+                    <div class="nav-back" onclick="window.location.href='app.html'">
+                        <i class="fas fa-chevron-left"></i>
+                    </div>
+                    <div class="nav-title">我的作品</div>
+                </div>
+                <div class="nav-actions">
+                    <div class="nav-action-btn">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="nav-action-btn">
+                        <i class="fas fa-ellipsis-vertical"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 主内容区域 -->
+            <div class="main-content">
+                <!-- 作品头部 -->
+                <div class="works-header">
+                    <h1 class="works-title">我的作品</h1>
+                    <button class="upload-btn">
+                        <i class="fas fa-plus"></i>
+                        上传作品
+                    </button>
+                </div>
+                
+                <!-- 过滤和排序 -->
+                <div class="filter-section">
+                    <span class="filter-label">分类:</span>
+                    <select class="filter-select">
+                        <option value="all">全部作品</option>
+                        <option value="ai">AI设计</option>
+                        <option value="manual">手工创作</option>
+                        <option value="drafts">设计草稿</option>
+                    </select>
+                    <button class="sort-btn">
+                        <i class="fas fa-sort"></i>
+                        最新
+                    </button>
+                </div>
+                
+                <!-- 作品网格 -->
+                <div class="works-grid">
+                    <div class="work-card" onclick="window.location.href='work-detail.html?id=1'">
+                        <img src="https://picsum.photos/id/100/400/400" alt="苏绣作品" class="work-img">
+                        <div class="work-info">
+                            <h3 class="work-name">牡丹富贵图</h3>
+                            <div class="work-meta">
+                                <span class="work-date">2023-05-15</span>
+                                <div class="work-actions">
+                                    <i class="fas fa-edit work-action-icon"></i>
+                                    <i class="fas fa-trash-alt work-action-icon"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="work-card" onclick="window.location.href='work-detail.html?id=2'">
+                        <img src="https://picsum.photos/id/101/400/400" alt="苏绣作品" class="work-img">
+                        <div class="work-info">
+                            <h3 class="work-name">松鹤延年</h3>
+                            <div class="work-meta">
+                                <span class="work-date">2023-06-22</span>
+                                <div class="work-actions">
+                                    <i class="fas fa-edit work-action-icon"></i>
+                                    <i class="fas fa-trash-alt work-action-icon"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="work-card" onclick="window.location.href='work-detail.html?id=3'">
+                        <img src="https://picsum.photos/id/102/400/400" alt="苏绣作品" class="work-img">
+                        <div class="work-info">
+                            <h3 class="work-name">山水意境</h3>
+                            <div class="work-meta">
+                                <span class="work-date">2023-07-08</span>
+                                <div class="work-actions">
+                                    <i class="fas fa-edit work-action-icon"></i>
+                                    <i class="fas fa-trash-alt work-action-icon"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="work-card" onclick="window.location.href='work-detail.html?id=4'">
+                        <img src="https://picsum.photos/id/103/400/400" alt="苏绣作品" class="work-img">
+                        <div class="work-info">
+                            <h3 class="work-name">兰竹君子图</h3>
+                            <div class="work-meta">
+                                <span class="work-date">2023-08-14</span>
+                                <div class="work-actions">
+                                    <i class="fas fa-edit work-action-icon"></i>
+                                    <i class="fas fa-trash-alt work-action-icon"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 如果没有作品时显示 -->
+                <!--
+                <div class="empty-works">
+                    <i class="fas fa-images empty-icon"></i>
+                    <p class="empty-text">您还没有作品，快去创作吧！</p>
+                    <button class="upload-btn">
+                        <i class="fas fa-plus"></i>
+                        上传作品
+                    </button>
+                </div>
+                -->
+            </div>
+            
+            <!-- 底部导航 -->
+            <nav class="bottom-nav">
+                <a href="app.html" class="nav-item">
+                    <span class="nav-icon">
+                        <i class="fas fa-home"></i>
+                    </span>
+                    <span>首页</span>
+                </a>
+                <a href="create.html" class="nav-item">
+                    <span class="nav-icon">
+                        <i class="fas fa-palette"></i>
+                    </span>
+                    <span>创作</span>
+                </a>
+                <a href="works.html" class="nav-item active">
+                    <span class="nav-icon">
+                        <i class="fas fa-images"></i>
+                    </span>
+                    <span>作品</span>
+                </a>
+                <a href="profile.html" class="nav-item">
+                    <span class="nav-icon">
+                        <i class="fas fa-user"></i>
+                    </span>
+                    <span>我的</span>
+                </a>
+            </nav>
+        </div>
+    </div>
+
+    <script>
+        // 底部导航交互
+        document.querySelectorAll('.bottom-nav .nav-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelectorAll('.bottom-nav .nav-item').forEach(nav => {
+                    nav.classList.remove('active');
+                });
+                this.classList.add('active');
+                const targetPage = this.getAttribute('href');
+                if (targetPage) {
+                    setTimeout(() => {
+                        window.location.href = targetPage;
+                    }, 300);
+                }
+            });
+        });
+        
+        // 作品卡片点击效果
+        document.querySelectorAll('.work-card').forEach(card => {
+            card.addEventListener('click', function() {
+                this.style.transform = 'scale(0.98)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 150);
+            });
+        });
+        
+        // 上传按钮点击效果
+        document.querySelector('.upload-btn').addEventListener('click', function() {
+            this.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                this.style.transform = 'scale(1)';
+            }, 150);
+            // 这里可以添加上传作品的逻辑，例如打开上传模态框或跳转到上传页面
+            alert('上传作品功能即将开放！');
+        });
+    </script>
+</body>
+</html>

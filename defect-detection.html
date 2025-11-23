@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>瑕疵检测 - 灵绣智创</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+        }
+        
+        body {
+            background: #f2e9e1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        /* 手机容器 */
+        .phone-container {
+            width: 375px;
+            height: 812px;
+            background: #000;
+            border-radius: 48px;
+            padding: 22px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* 手机屏幕 */
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: #f8f5f0;
+            border-radius: 32px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* 状态栏 */
+        .status-bar {
+            height: 44px;
+            background: #841315;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            font-size: 14px;
+        }
+        
+        /* 顶部导航 */
+        .top-nav {
+            background: #841315;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .nav-back {
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.2);
+            transition: background-color 0.2s;
+        }
+        
+        .nav-back:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .nav-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        /* 主内容区域 */
+        .main-content {
+            flex: 1;
+            overflow-y: auto;
+            background: #f8f5f0;
+            padding: 20px;
+        }
+        
+        /* 页面标题区域 */
+        .page-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
+        .page-title {
+            font-size: 24px;
+            color: #841315;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .page-subtitle {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        /* 图片上传区域 */
+        .upload-section {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        
+        .upload-title {
+            font-size: 16px;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .upload-container {
+            border: 2px dashed #e0e0e0;
+            border-radius: 10px;
+            padding: 30px 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 15px;
+        }
+        
+        .upload-container:hover {
+            border-color: #841315;
+            background: rgba(132, 19, 21, 0.05);
+        }
+        
+        .upload-icon {
+            font-size: 40px;
+            color: #d4c5b7;
+            margin-bottom: 15px;
+        }
+        
+        .upload-text {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        
+        .upload-note {
+            font-size: 12px;
+            color: #999;
+        }
+        
+        #file-upload {
+            display: none;
+        }
+        
+        /* 预览图片区域 */
+        .preview-area {
+            margin-top: 15px;
+            display: none;
+        }
+        
+        .preview-img {
+            width: 100%;
+            height: 180px;
+            border-radius: 10px;
+            object-fit: cover;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .preview-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 10px;
+        }
+        
+        .preview-btn {
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .detect-btn {
+            background: #841315;
+            color: white;
+        }
+        
+        .reupload-btn {
+            background: #f0ece5;
+            color: #666;
+        }
+
+        /* 检测结果区域 */
+        .result-section {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 25px;
+            display: none;
+        }
+        
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .result-title {
+            font-size: 16px;
+            color: #841315;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .result-stats {
+            font-size: 13px;
+            color: #666;
+        }
+        
+        .result-content {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .result-image-container {
+            position: relative;
+            width: 100%;
+            height: 180px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .result-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .defect-marker {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background-color: rgba(255, 59, 48, 0.7);
+            border: 2px solid white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            cursor: pointer;
+        }
+        
+        .defect-marker[data-id="1"] { top: 30%; left: 25%; }
+        .defect-marker[data-id="2"] { top: 60%; left: 65%; }
+        
+        .defect-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .defect-item {
+            padding: 10px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            background-color: #fef9f9;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .defect-item:hover {
+            background-color: #fdf2f8;
+            border-color: #fcc0e5;
+        }
+        
+        .defect-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+        
+        .defect-name {
+            font-size: 14px;
+            color: #333;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .defect-location {
+            font-size: 12px;
+            color: #999;
+        }
+        
+        .defect-description {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.4;
+        }
+        
+        .defect-solution {
+            margin-top: 5px;
+            padding-top: 5px;
+            border-top: 1px dashed #e0e0e0;
+            font-size: 12px;
+            color: #007AFF;
+        }
+
+        /* 底部导航 */
+        .bottom-nav {
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 15px 0;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: #999;
+            font-size: 12px;
+            transition: color 0.3s;
+        }
+        
+        .nav-item.active {
+            color: #841315;
+        }
+        
+        .nav-icon {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+        
+        /* 手机顶部凹口 */
+        .phone-notch {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 160px;
+            height: 30px;
+            background: #000;
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+            z-index: 10;
+        }
+        
+        /* 手机按钮 */
+        .phone-button {
+            position: absolute;
+            width: 3px;
+            height: 50px;
+            background: #333;
+            right: -3px;
+            top: 120px;
+            border-top-right-radius: 3px;
+            border-bottom-right-radius: 3px;
+        }
+        
+        /* 滚动条样式 */
+        .main-content::-webkit-scrollbar {
+            width: 4px;
+        }
+        
+        .main-content::-webkit-scrollbar-thumb {
+            background: rgba(132, 19, 21, 0.3);
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 手机容器 -->
+    <div class="phone-container">
+        <div class="phone-notch"></div>
+        <div class="phone-button"></div>
+        
+        <!-- 手机屏幕 -->
+        <div class="phone-screen">
+            <!-- 状态栏 -->
+            <div class="status-bar">
+                <span>9:44</span>
+                <div>
+                    <i class="fas fa-signal"></i>
+                    <i class="fas fa-wifi" style="margin-left: 5px;"></i>
+                    <i class="fas fa-battery-three-quarters" style="margin-left: 5px;"></i>
+                </div>
+            </div>
+            
+            <!-- 顶部导航 -->
+            <div class="top-nav">
+                <div class="nav-left">
+                    <!-- 返回首页按钮 -->
+                    <div class="nav-back" onclick="window.location.href='app.html'">
+                        <i class="fas fa-chevron-left"></i>
+                    </div>
+                    <div class="nav-title">瑕疵检测</div>
+                </div>
+            </div>
+            
+            <!-- 主内容区域 -->
+            <div class="main-content">
+                <!-- 页面标题区域 -->
+                <div class="page-header">
+                    <h2 class="page-title">苏绣瑕疵检测</h2>
+                    <p class="page-subtitle">上传绣品图片，AI将自动检测并标记瑕疵</p>
+                </div>
+                
+                <!-- 图片上传区域 -->
+                <div class="upload-section">
+                    <h3 class="upload-title">上传绣品图片</h3>
+                    <div class="upload-container" id="upload-container">
+                        <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                        <p class="upload-text">点击或拖拽图片至此处上传</p>
+                        <p class="upload-note">支持 JPG、PNG 格式，文件不超过 10MB</p>
+                        <input type="file" id="file-upload" accept="image/*">
+                    </div>
+                    
+                    <!-- 图片预览区域 -->
+                    <div class="preview-area" id="preview-area">
+                        <img src="" alt="预览图片" class="preview-img" id="preview-img">
+                        <div class="preview-actions">
+                            <button class="preview-btn detect-btn" id="detect-btn">开始检测</button>
+                            <button class="preview-btn reupload-btn" id="reupload-btn">重新上传</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 检测结果区域 -->
+                <div class="result-section" id="result-section">
+                    <div class="result-header">
+                        <h3 class="result-title"><i class="fas fa-search"></i> 检测结果</h3>
+                        <span class="result-stats">发现 <strong>2</strong> 个瑕疵</span>
+                    </div>
+                    
+                    <div class="result-content">
+                        <div class="result-image-container">
+                            <img src="https://picsum.photos/id/100/800/450" alt="检测结果图" class="result-image">
+                            <div class="defect-marker" data-id="1">1</div>
+                            <div class="defect-marker" data-id="2">2</div>
+                        </div>
+                        
+                        <div class="defect-list">
+                            <div class="defect-item" data-id="1">
+                                <div class="defect-item-header">
+                                    <div class="defect-name">
+                                        <i class="fas fa-circle" style="color: #ff3b30; font-size: 8px;"></i>
+                                        跳线
+                                    </div>
+                                    <div class="defect-location">左上区域</div>
+                                </div>
+                                <div class="defect-description">
+                                    检测到一针绣线跳过了应绣的区域，导致该位置出现明显的空隙。
+                                </div>
+                                <div class="defect-solution">
+                                    <i class="fas fa-lightbulb" style="font-size: 11px;"></i>
+                                    建议：使用同色绣线，从跳线的起始点补绣一针。
+                                </div>
+                            </div>
+                            
+                            <div class="defect-item" data-id="2">
+                                <div class="defect-item-header">
+                                    <div class="defect-name">
+                                        <i class="fas fa-circle" style="color: #ff3b30; font-size: 8px;"></i>
+                                        浮线
+                                    </div>
+                                    <div class="defect-location">右下区域</div>
+                                </div>
+                                <div class="defect-description">
+                                    检测到绣线在面料表面浮起，未被牢固地固定，影响了绣品的平整度和耐用性。
+                                </div>
+                                <div class="defect-solution">
+                                    <i class="fas fa-lightbulb" style="font-size: 11px;"></i>
+                                    建议：将浮起的绣线拉紧，并在背面用小针脚固定。
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            
+            <!-- 底部导航 -->
+            <nav class="bottom-nav">
+                <a href="app.html" class="nav-item">
+                    <span class="nav-icon">
+                        <i class="fas fa-home"></i>
+                    </span>
+                    <span>首页</span>
+                </a>
+                <a href="create.html" class="nav-item">
+                    <span class="nav-icon">
+                        <i class="fas fa-palette"></i>
+                    </span>
+                    <span>创作</span>
+                </a>
+                <a href="works.html" class="nav-item">
+                    <span class="nav-icon">
+                        <i class="fas fa-images"></i>
+                    </span>
+                    <span>作品</span>
+                </a>
+                <a href="profile.html" class="nav-item">
+                    <span class="nav-icon">
+                        <i class="fas fa-user"></i>
+                    </span>
+                    <span>我的</span>
+                </a>
+            </nav>
+        </div>
+    </div>
+
+    <script>
+        // 底部导航交互
+        document.querySelectorAll('.bottom-nav .nav-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelectorAll('.bottom-nav .nav-item').forEach(nav => {
+                    nav.classList.remove('active');
+                });
+                this.classList.add('active');
+                const targetPage = this.getAttribute('href');
+                if (targetPage) {
+                    setTimeout(() => {
+                        window.location.href = targetPage;
+                    }, 300);
+                }
+            });
+        });
+        
+        // 图片上传交互
+        const uploadContainer = document.getElementById('upload-container');
+        const fileUpload = document.getElementById('file-upload');
+        const previewArea = document.getElementById('preview-area');
+        const previewImg = document.getElementById('preview-img');
+        const detectBtn = document.getElementById('detect-btn');
+        const reuploadBtn = document.getElementById('reupload-btn');
+        const resultSection = document.getElementById('result-section');
+        
+        // 点击上传
+        uploadContainer.addEventListener('click', function() {
+            fileUpload.click();
+        });
+        
+        // 拖拽上传
+        uploadContainer.addEventListener('dragover', function(e) {
+            e.preventDefault();
+            this.style.borderColor = '#841315';
+            this.style.backgroundColor = 'rgba(132, 19, 21, 0.05)';
+        });
+        
+        uploadContainer.addEventListener('dragleave', function() {
+            this.style.borderColor = '#e0e0e0';
+            this.style.backgroundColor = 'transparent';
+        });
+        
+        uploadContainer.addEventListener('drop', function(e) {
+            e.preventDefault();
+            this.style.borderColor = '#e0e0e0';
+            this.style.backgroundColor = 'transparent';
+            
+            if (e.dataTransfer.files.length > 0) {
+                fileUpload.files = e.dataTransfer.files;
+                previewImage(fileUpload.files[0]);
+            }
+        });
+        
+        // 文件选择后预览
+        fileUpload.addEventListener('change', function() {
+            if (this.files.length > 0) {
+                previewImage(this.files[0]);
+            }
+        });
+        
+        // 预览图片
+        function previewImage(file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                previewImg.src = e.target.result;
+                previewArea.style.display = 'block';
+                resultSection.style.display = 'none'; // 隐藏结果区域
+            };
+            reader.readAsDataURL(file);
+        }
+        
+        // 重新上传
+        reuploadBtn.addEventListener('click', function() {
+            previewArea.style.display = 'none';
+            resultSection.style.display = 'none';
+            fileUpload.value = '';
+        });
+        
+        // 开始检测
+        detectBtn.addEventListener('click', function() {
+            // 模拟分析加载
+            this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> 检测中...';
+            this.disabled = true;
+            
+            // 2秒后显示结果
+            setTimeout(() => {
+                this.innerHTML = '开始检测';
+                this.disabled = false;
+                resultSection.style.display = 'block';
+                // 滚动到结果区域
+                resultSection.scrollIntoView({ behavior: 'smooth' });
+            }, 2000);
+        });
+
+        // 瑕疵项与标记点联动
+        document.querySelectorAll('.defect-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const defectId = this.getAttribute('data-id');
+                const marker = document.querySelector(`.defect-marker[data-id="${defectId}"]`);
+                
+                // 模拟闪烁效果以突出显示
+                marker.style.animation = 'none';
+                setTimeout(() => {
+                    marker.style.animation = 'pulse 1.5s infinite';
+                }, 10);
+                
+                // 5秒后停止闪烁
+                setTimeout(() => {
+                    marker.style.animation = 'none';
+                }, 5000);
+            });
+        });
+
+        // 添加闪烁动画
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes pulse {
+                0% { transform: scale(1); }
+                50% { transform: scale(1.2); background-color: rgba(255, 59, 48, 0.9); }
+                100% { transform: scale(1); }
+            }
+        `;
+        document.head.appendChild(style);
+
+    </script>
+</body>
+</html>

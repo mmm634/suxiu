@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的 - 灵绣智创</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+        }
+        
+        body {
+            background: #f2e9e1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        /* 手机容器 */
+        .phone-container {
+            width: 375px;
+            height: 812px;
+            background: #000;
+            border-radius: 48px;
+            padding: 22px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* 手机屏幕 */
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: #f8f5f0;
+            border-radius: 32px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* 状态栏 */
+        .status-bar {
+            height: 44px;
+            background: #841315;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            font-size: 14px;
+        }
+        
+        /* 顶部导航 */
+        .top-nav {
+            background: #841315;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .nav-back {
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.2);
+            transition: background-color 0.2s;
+        }
+        
+        .nav-back:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .nav-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .nav-actions {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .nav-action-btn {
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.2);
+            transition: background-color 0.2s;
+        }
+        
+        .nav-action-btn:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        /* 主内容区域 */
+        .main-content {
+            flex: 1;
+            overflow-y: auto;
+            background: #f8f5f0;
+            padding: 20px;
+        }
+        
+        /* 用户信息区域 */
+        .user-info-section {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .avatar-container {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid #f0ece5;
+        }
+        
+        .avatar-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .user-info {
+            flex: 1;
+        }
+        
+        .user-name {
+            font-size: 18px;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .user-id {
+            font-size: 14px;
+            color: #999;
+            margin-bottom: 10px;
+        }
+        
+        .user-stats {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 16px;
+            color: #841315;
+            font-weight: 600;
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+        }
+        
+        /* 功能列表区域 */
+        .profile-section {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 25px;
+        }
+        
+        .section-title {
+            font-size: 16px;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 15px;
+            padding-left: 5px;
+        }
+        
+        .profile-menu {
+            list-style: none;
+        }
+        
+        /* 修改点: 将 .menu-item 样式应用于 a 标签 */
+        .profile-menu a {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 5px;
+            border-bottom: 1px solid #f0ece5;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            text-decoration: none; /* 移除下划线 */
+            color: inherit; /* 继承颜色 */
+        }
+        
+        .profile-menu a:last-child {
+            border-bottom: none;
+        }
+        
+        .profile-menu a:hover {
+            background-color: #fef9f9;
+        }
+        
+        .menu-icon {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #841315;
+            background-color: #ffebee;
+            border-radius: 8px;
+        }
+        
+        .menu-text {
+            flex: 1;
+            font-size: 15px;
+            color: #333;
+        }
+        
+        .menu-arrow {
+            color: #999;
+            font-size: 16px;
+        }
+        
+        /* 退出登录区域 */
+        .logout-section {
+            display: flex;
+            justify-content: center;
+            padding: 20px 0;
+        }
+        
+        .logout-btn {
+            background: white;
+            color: #e53935;
+            border: 1px solid #ffccd5;
+            border-radius: 20px;
+            padding: 10px 30px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+        
+        .logout-btn:hover {
+            background-color: #fff5f5;
+            border-color: #e53935;
+        }
+        
+        /* 底部导航 */
+        .bottom-nav {
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 15px 0;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: #999;
+            font-size: 12px;
+            transition: color 0.3s;
+        }
+        
+        .nav-item.active {
+            color: #841315;
+        }
+        
+        .nav-icon {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+        
+        /* 手机顶部凹口 */
+        .phone-notch {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 160px;
+            height: 30px;
+            background: #000;
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+            z-index: 10;
+        }
+        
+        /* 手机按钮 */
+        .phone-button {
+            position: absolute;
+            width: 3px;
+            height: 50px;
+            background: #333;
+            right: -3px;
+            top: 120px;
+            border-top-right-radius: 3px;
+            border-bottom-right-radius: 3px;
+        }
+        
+        /* 滚动条样式 */
+        .main-content::-webkit-scrollbar {
+            width: 4px;
+        }
+        
+        .main-content::-webkit-scrollbar-thumb {
+            background: rgba(132, 19, 21, 0.3);
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 手机容器 -->
+    <div class="phone-container">
+        <div class="phone-notch"></div>
+        <div class="phone-button"></div>
+        
+        <!-- 手机屏幕 -->
+        <div class="phone-screen">
+            <!-- 状态栏 -->
+            <div class="status-bar">
+                <span>9:46</span>
+                <div>
+                    <i class="fas fa-signal"></i>
+                    <i class="fas fa-wifi" style="margin-left: 5px;"></i>
+                    <i class="fas fa-battery-three-quarters" style="margin-left: 5px;"></i>
+                </div>
+            </div>
+            
+            <!-- 顶部导航 -->
+            <div class="top-nav">
+                <div class="nav-left">
+                    <div class="nav-back" onclick="window.location.href='app.html'">
+                        <i class="fas fa-chevron-left"></i>
+                    </div>
+                    <div class="nav-title">我的</div>
+                </div>
+                <div class="nav-actions">
+                    <a href="settings.html" class="nav-action-btn">
+                        <i class="fas fa-cog"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- 主内容区域 -->
+            <div class="main-content">
+                <!-- 用户信息区域 -->
+                <div class="user-info-section">
+                    <div class="avatar-container">
+                        <img src="https://picsum.photos/id/64/100/100" alt="用户头像" class="avatar-img">
+                    </div>
+                    <div class="user-info">
+                        <h2 class="user-name">苏绣匠人</h2>
+                        <p class="user-id">ID: 12345678</p>
+                        <div class="user-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">24</div>
+                                <div class="stat-label">作品</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">1.2k</div>
+                                <div class="stat-label">粉丝</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">56</div>
+                                <div class="stat-label">收藏</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 功能列表区域 -->
+                <div class="profile-section">
+                    <h3 class="section-title">我的作品</h3>
+                    <ul class="profile-menu">
+                        <!-- 修改点: 为每个菜单项添加了具体的 href -->
+                        <li><a href="works.html">
+                            <div class="menu-icon"><i class="fas fa-images"></i></div>
+                            <div class="menu-text">作品管理</div>
+                            <div class="menu-arrow"><i class="fas fa-chevron-right"></i></div>
+                        </a></li>
+                        <li><a href="drafts.html">
+                            <div class="menu-icon"><i class="fas fa-clock"></i></div>
+                            <div class="menu-text">创作草稿</div>
+                            <div class="menu-arrow"><i class="fas fa-chevron-right"></i></div>
+                        </a></li>
+                        <li><a href="collections.html">
+                            <div class="menu-icon"><i class="fas fa-star"></i></div>
+                            <div class="menu-text">我的收藏</div>
+                            <div class="menu-arrow"><i class="fas fa-chevron-right"></i></div>
+                        </a></li>
+                    </ul>
+                </div>
+                
+                <div class="profile-section">
+                    <h3 class="section-title">账户设置</h3>
+                    <ul class="profile-menu">
+                        <li><a href="profile-edit.html">
+                            <div class="menu-icon"><i class="fas fa-user-edit"></i></div>
+                            <div class="menu-text">个人资料</div>
+                            <div class="menu-arrow"><i class="fas fa-chevron-right"></i></div>
+                        </a></li>
+                        <li><a href="privacy-settings.html">
+                            <div class="menu-icon"><i class="fas fa-shield-alt"></i></div>
+                            <div class="menu-text">隐私设置</div>
+                            <div class="menu-arrow"><i class="fas fa-chevron-right"></i></div>
+                        </a></li>
+                        <li><a href="notification-settings.html">
+                            <div class="menu-icon"><i class="fas fa-bell"></i></div>
+                            <div class="menu-text">通知设置</div>
+                            <div class="menu-arrow"><i class="fas fa-chevron-right"></i></div>
+                        </a></li>
+                    </ul>
+                </div>
+                
+                <div class="profile-section">
+                    <h3 class="section-title">帮助与支持</h3>
+                    <ul class="profile-menu">
+                        <li><a href="help-center.html">
+                            <div class="menu-icon"><i class="fas fa-question-circle"></i></div>
+                            <div class="menu-text">帮助中心</div>
+                            <div class="menu-arrow"><i class="fas fa-chevron-right"></i></div>
+                        </a></li>
+                        <li><a href="feedback.html">
+                            <div class="menu-icon"><i class="fas fa-comment-alt"></i></div>
+                            <div class="menu-text">意见反馈</div>
+                            <div class="menu-arrow"><i class="fas fa-chevron-right"></i></div>
+                        </a></li>
+                        <li><a href="about-us.html">
+                            <div class="menu-icon"><i class="fas fa-info-circle"></i></div>
+                            <div class="menu-text">关于我们</div>
+                            <div class="menu-arrow"><i class="fas fa-chevron-right"></i></div>
+                        </a></li>
+                    </ul>
+                </div>
+                
+                <!-- 退出登录区域 -->
+                <div class="logout-section">
+                    <button class="logout-btn" id="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        退出登录
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 底部导航 -->
+            <nav class="bottom-nav">
+                <a href="app.html" class="nav-item">
+                    <span class="nav-icon"><i class="fas fa-home"></i></span>
+                    <span>首页</span>
+                </a>
+                <a href="create.html" class="nav-item">
+                    <span class="nav-icon"><i class="fas fa-palette"></i></span>
+                    <span>创作</span>
+                </a>
+                <a href="works.html" class="nav-item">
+                    <span class="nav-icon"><i class="fas fa-images"></i></span>
+                    <span>作品</span>
+                </a>
+                <a href="profile.html" class="nav-item active">
+                    <span class="nav-icon"><i class="fas fa-user"></i></span>
+                    <span>我的</span>
+                </a>
+            </nav>
+        </div>
+    </div>
+
+    <script>
+        // 底部导航交互
+        document.querySelectorAll('.bottom-nav .nav-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                if (this.classList.contains('active')) {
+                    e.preventDefault();
+                    return;
+                }
+                document.querySelectorAll('.bottom-nav .nav-item').forEach(nav => nav.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+        
+        // 修改点: 为新的 a 标签菜单项添加点击效果
+        document.querySelectorAll('.profile-menu a').forEach(item => {
+            item.addEventListener('click', function(e) {
+                // 为了看到效果，我们先阻止默认跳转，然后在 setTimeout 中执行
+                e.preventDefault(); 
+                const targetHref = this.getAttribute('href');
+                
+                this.style.backgroundColor = '#fef9f9';
+                setTimeout(() => {
+                    this.style.backgroundColor = 'transparent';
+                    // 延迟后执行跳转
+                    if (targetHref) {
+                        window.location.href = targetHref;
+                    }
+                }, 150);
+            });
+        });
+        
+        // 退出登录按钮点击效果
+        document.getElementById('logout-btn').addEventListener('click', function() {
+            this.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                this.style.transform = 'scale(1)';
+                if (confirm('确定要退出登录吗？')) {
+                    alert('已退出登录');
+                    // 实际项目中，这里应该跳转到登录页
+                    // window.location.href = 'login.html'; 
+                }
+            }, 150);
+        });
+    </script>
+</body>
+</html>

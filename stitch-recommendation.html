@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>针法推荐 - 灵绣智创</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+        }
+        
+        body {
+            background: #f2e9e1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        /* 手机容器 */
+        .phone-container {
+            width: 375px;
+            height: 812px;
+            background: #000;
+            border-radius: 48px;
+            padding: 22px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* 手机屏幕 */
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: #f8f5f0;
+            border-radius: 32px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* 状态栏 */
+        .status-bar {
+            height: 44px;
+            background: #841315;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            font-size: 14px;
+        }
+        
+        /* 顶部导航 */
+        .top-nav {
+            background: #841315;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .nav-back {
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.2);
+            transition: background-color 0.2s;
+        }
+        
+        .nav-back:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .nav-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        /* 主内容区域 */
+        .main-content {
+            flex: 1;
+            overflow-y: auto;
+            background: #f8f5f0;
+            padding: 20px;
+        }
+        
+        /* 页面标题区域 */
+        .page-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
+        .page-title {
+            font-size: 24px;
+            color: #841315;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .page-subtitle {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        /* 图片上传区域 */
+        .upload-section {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        
+        .upload-title {
+            font-size: 16px;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .upload-container {
+            border: 2px dashed #e0e0e0;
+            border-radius: 10px;
+            padding: 30px 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 15px;
+        }
+        
+        .upload-container:hover {
+            border-color: #841315;
+            background: rgba(132, 19, 21, 0.05);
+        }
+        
+        .upload-icon {
+            font-size: 40px;
+            color: #d4c5b7;
+            margin-bottom: 15px;
+        }
+        
+        .upload-text {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        
+        .upload-note {
+            font-size: 12px;
+            color: #999;
+        }
+        
+/* 图片上传区域 */
+.upload-section {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+#file-upload {
+    display: none; /* 仅隐藏输入框，不添加 accept 属性 */
+}
+
+/* 预览图片区域 */
+.preview-area {
+    margin-top: 15px;
+    display: none;
+}
+
+.preview-img {
+    width: 100%;
+    height: 180px;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 1px solid #e0e0e0;
+}
+        
+        .preview-img {
+            width: 100%;
+            height: 180px;
+            border-radius: 10px;
+            object-fit: cover;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .preview-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 10px;
+        }
+        
+        .preview-btn {
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .analyze-btn {
+            background: #841315;
+            color: white;
+        }
+        
+        .reupload-btn {
+            background: #f0ece5;
+            color: #666;
+        }
+        
+        /* 智能推荐结果区域 */
+        .ai-result-section {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 25px;
+            display: none;
+        }
+        
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .result-title {
+            font-size: 16px;
+            color: #841315;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .style-tag {
+            background: rgba(132, 19, 21, 0.1);
+            color: #841315;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+        }
+        
+        /* 配色推荐 */
+        .color-recommendation {
+            margin-bottom: 20px;
+        }
+        
+        .color-title {
+            font-size: 14px;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .color-list {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+        }
+        
+        .color-item {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            position: relative;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .color-name {
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 11px;
+            color: #666;
+        }
+        
+        /* 针法推荐区域 */
+        .recommendation-section {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 25px;
+        }
+        
+        .section-title {
+            font-size: 16px;
+            color: #841315;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        /* 针法卡片 */
+        .stitch-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .stitch-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+        
+        .stitch-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.05);
+            border-color: #d4c5b7;
+        }
+        
+        .stitch-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(132, 19, 21, 0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .stitch-icon i {
+            font-size: 24px;
+            color: #841315;
+        }
+        
+        .stitch-content {
+            flex: 1;
+        }
+        
+        .stitch-name {
+            font-size: 16px;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .stitch-desc {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+        
+        .stitch-usage {
+            font-size: 12px;
+            color: #999;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        /* 底部导航 */
+        .bottom-nav {
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 15px 0;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: #999;
+            font-size: 12px;
+            transition: color 0.3s;
+        }
+        
+        .nav-item.active {
+            color: #841315;
+        }
+        
+        .nav-icon {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+        
+        /* 手机顶部凹口 */
+        .phone-notch {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 160px;
+            height: 30px;
+            background: #000;
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+            z-index: 10;
+        }
+        
+        /* 手机按钮 */
+        .phone-button {
+            position: absolute;
+            width: 3px;
+            height: 50px;
+            background: #333;
+            right: -3px;
+            top: 120px;
+            border-top-right-radius: 3px;
+            border-bottom-right-radius: 3px;
+        }
+        
+        /* 滚动条样式 */
+        .main-content::-webkit-scrollbar {
+            width: 4px;
+        }
+        
+        .main-content::-webkit-scrollbar-thumb {
+            background: rgba(132, 19, 21, 0.3);
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 手机容器 -->
+    <div class="phone-container">
+        <div class="phone-notch"></div>
+        <div class="phone-button"></div>
+        
+        <!-- 手机屏幕 -->
+        <div class="phone-screen">
+            <!-- 状态栏 -->
+            <div class="status-bar">
+                <span>9:43</span>
+                <div>
+                    <i class="fas fa-signal"></i>
+                    <i class="fas fa-wifi" style="margin-left: 5px;"></i>
+                    <i class="fas fa-battery-three-quarters" style="margin-left: 5px;"></i>
+                </div>
+            </div>
+            
+            <!-- 顶部导航 -->
+            <div class="top-nav">
+                <div class="nav-left">
+                    <!-- 返回首页按钮 -->
+                    <div class="nav-back" onclick="window.location.href='app.html'">
+                        <i class="fas fa-chevron-left"></i>
+                    </div>
+                    <div class="nav-title">针法推荐</div>
+                </div>
+            </div>
+            
+            <!-- 主内容区域 -->
+            <div class="main-content">
+                <!-- 页面标题区域 -->
+                <div class="page-header">
+                    <h2 class="page-title">苏绣针法指南</h2>
+                    <p class="page-subtitle">上传图片智能匹配针法与配色，或直接选择常用针法</p>
+                </div>
+                
+                <!-- 图片上传区域 -->
+                <div class="upload-section">
+                    <h3 class="upload-title">上传图片智能推荐</h3>
+                    <div class="upload-container" id="upload-container">
+                        <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                        <p class="upload-text">点击或拖拽图片至此处上传</p>
+                        <p class="upload-note">支持 JPG、PNG 格式，文件不超过 10MB</p>
+                        <input type="file" id="file-upload" accept="image/*">
+                    </div>
+                    
+                    <!-- 图片预览区域 -->
+                    <div class="preview-area" id="preview-area">
+                        <img src="" alt="预览图片" class="preview-img" id="preview-img">
+                        <div class="preview-actions">
+                            <button class="preview-btn analyze-btn" id="analyze-btn">智能分析</button>
+                            <button class="preview-btn reupload-btn" id="reupload-btn">重新上传</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- AI智能推荐结果区域 -->
+                <div class="ai-result-section" id="ai-result-section">
+                    <div class="result-header">
+                        <h3 class="result-title"><i class="fas fa-robot"></i> 智能推荐结果</h3>
+                        <span class="style-tag">花鸟风格</span>
+                    </div>
+                    
+                    <!-- 配色推荐 -->
+                    <div class="color-recommendation">
+                        <h4 class="color-title">推荐配色</h4>
+                        <div class="color-list">
+                            <div class="color-item" style="background: #8B0000;">
+                                <span class="color-name">暗红</span>
+                            </div>
+                            <div class="color-item" style="background: #FFD700;">
+                                <span class="color-name">金黄</span>
+                            </div>
+                            <div class="color-item" style="background: #008000;">
+                                <span class="color-name">翠绿</span>
+                            </div>
+                            <div class="color-item" style="background: #FF69B4;">
+                                <span class="color-name">粉红</span>
+                            </div>
+                            <div class="color-item" style="background: #2F4F4F;">
+                                <span class="color-name">墨黑</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 针法推荐 -->
+                    <div class="stitch-cards">
+                        <div class="stitch-card">
+                            <div class="stitch-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="stitch-content">
+                                <h4 class="stitch-name">套针</h4>
+                                <p class="stitch-desc">适配图片中花卉色彩渐变需求，能使花瓣颜色自然过渡，增强立体感和层次感。</p>
+                                <p class="stitch-usage"><i class="fas fa-paint-brush"></i> 适用：花卉花瓣、鸟类羽毛</p>
+                            </div>
+                        </div>
+                        <div class="stitch-card">
+                            <div class="stitch-icon">
+                                <i class="fas fa-feather-alt"></i>
+                            </div>
+                            <div class="stitch-content">
+                                <h4 class="stitch-name">滚针</h4>
+                                <p class="stitch-desc">适配图片中精细轮廓线条，可精准勾勒花瓣边缘和鸟羽纹理，线条流畅细腻。</p>
+                                <p class="stitch-usage"><i class="fas fa-paint-brush"></i> 适用：轮廓勾勒、精细纹理</p>
+                            </div>
+                        </div>
+                        <div class="stitch-card">
+                            <div class="stitch-icon">
+                                <i class="fas fa-circle"></i>
+                            </div>
+                            <div class="stitch-content">
+                                <h4 class="stitch-name">打籽针</h4>
+                                <p class="stitch-desc">适配图片中花蕊细节，颗粒状针法能突出花蕊立体感，与花瓣形成质感对比。</p>
+                                <p class="stitch-usage"><i class="fas fa-paint-brush"></i> 适用：花蕊、点缀装饰</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 常用针法区域 -->
+                <div class="recommendation-section">
+                    <h3 class="section-title"><i class="fas fa-thumbtack"></i> 常用针法库</h3>
+                    <div class="stitch-cards">
+                        <div class="stitch-card">
+                            <div class="stitch-icon">
+                                <i class="fas fa-line"></i>
+                            </div>
+                            <div class="stitch-content">
+                                <h4 class="stitch-name">接针</h4>
+                                <p class="stitch-desc">针法简洁，线条连贯，是苏绣中最基本、最常用的针法之一，常用于表现简单的线条和色块。</p>
+                                <p class="stitch-usage"><i class="fas fa-paint-brush"></i> 适用：填充色块、简单线条</p>
+                            </div>
+                        </div>
+                        <div class="stitch-card">
+                            <div class="stitch-icon">
+                                <i class="fas fa-wave-square"></i>
+                            </div>
+                            <div class="stitch-content">
+                                <h4 class="stitch-name">掺针</h4>
+                                <p class="stitch-desc">通过不同颜色丝线的掺合，使色彩更加丰富、自然，过渡更加柔和，常用于表现复杂的色彩变化。</p>
+                                <p class="stitch-usage"><i class="fas fa-paint-brush"></i> 适用：山水、风景、复杂色彩表现</p>
+                            </div>
+                        </div>
+                        <div class="stitch-card">
+                            <div class="stitch-icon">
+                                <i class="fas fa-square"></i>
+                            </div>
+                            <div class="stitch-content">
+                                <h4 class="stitch-name">齐针</h4>
+                                <p class="stitch-desc">针法整齐均匀，排列紧密，常用于大面积填充，能表现出平整细腻的质感。</p>
+                                <p class="stitch-usage"><i class="fas fa-paint-brush"></i> 适用：大面积色块、背景填充</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            
+            <!-- 底部导航 -->
+            <nav class="bottom-nav">
+                <a href="app.html" class="nav-item">
+                    <span class="nav-icon">
+                        <i class="fas fa-home"></i>
+                    </span>
+                    <span>首页</span>
+                </a>
+                <a href="create.html" class="nav-item">
+                    <span class="nav-icon">
+                        <i class="fas fa-palette"></i>
+                    </span>
+                    <span>创作</span>
+                </a>
+                <a href="works.html" class="nav-item">
+                    <span class="nav-icon">
+                        <i class="fas fa-images"></i>
+                    </span>
+                    <span>作品</span>
+                </a>
+                <a href="profile.html" class="nav-item">
+                    <span class="nav-icon">
+                        <i class="fas fa-user"></i>
+                    </span>
+                    <span>我的</span>
+                </a>
+            </nav>
+        </div>
+    </div>
+
+    <script>
+        // 底部导航交互
+        document.querySelectorAll('.bottom-nav .nav-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelectorAll('.bottom-nav .nav-item').forEach(nav => {
+                    nav.classList.remove('active');
+                });
+                this.classList.add('active');
+                const targetPage = this.getAttribute('href');
+                if (targetPage) {
+                    setTimeout(() => {
+                        window.location.href = targetPage;
+                    }, 300);
+                }
+            });
+        });
+        
+        // 图片上传交互
+        const uploadContainer = document.getElementById('upload-container');
+        const fileUpload = document.getElementById('file-upload');
+        const previewArea = document.getElementById('preview-area');
+        const previewImg = document.getElementById('preview-img');
+        const analyzeBtn = document.getElementById('analyze-btn');
+        const reuploadBtn = document.getElementById('reupload-btn');
+        const aiResultSection = document.getElementById('ai-result-section');
+        
+        // 点击上传
+        uploadContainer.addEventListener('click', function() {
+            fileUpload.click();
+        });
+        
+        // 拖拽上传
+        uploadContainer.addEventListener('dragover', function(e) {
+            e.preventDefault();
+            this.style.borderColor = '#841315';
+            this.style.backgroundColor = 'rgba(132, 19, 21, 0.05)';
+        });
+        
+        uploadContainer.addEventListener('dragleave', function() {
+            this.style.borderColor = '#e0e0e0';
+            this.style.backgroundColor = 'transparent';
+        });
+        
+        uploadContainer.addEventListener('drop', function(e) {
+            e.preventDefault();
+            this.style.borderColor = '#e0e0e0';
+            this.style.backgroundColor = 'transparent';
+            
+            if (e.dataTransfer.files.length > 0) {
+                fileUpload.files = e.dataTransfer.files;
+                previewImage(fileUpload.files[0]);
+            }
+        });
+        
+        // 文件选择后预览
+        fileUpload.addEventListener('change', function() {
+            if (this.files.length > 0) {
+                previewImage(this.files[0]);
+            }
+        });
+        
+        // 预览图片
+        function previewImage(file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                previewImg.src = e.target.result;
+                previewArea.style.display = 'block';
+            };
+            reader.readAsDataURL(file);
+        }
+        
+        // 重新上传
+        reuploadBtn.addEventListener('click', function() {
+            previewArea.style.display = 'none';
+            aiResultSection.style.display = 'none';
+            fileUpload.value = '';
+        });
+        
+        // 智能分析
+        analyzeBtn.addEventListener('click', function() {
+            // 模拟分析加载
+            this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> 分析中...';
+            this.disabled = true;
+            
+            // 2秒后显示结果
+            setTimeout(() => {
+                this.innerHTML = '智能分析';
+                this.disabled = false;
+                aiResultSection.style.display = 'block';
+                // 滚动到结果区域
+                aiResultSection.scrollIntoView({ behavior: 'smooth' });
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
